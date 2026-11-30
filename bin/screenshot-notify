@@ -1,0 +1,43 @@
+#!/bin/bash
+# Take a screenshot with Omasnap's capture overlay, copy it to the clipboard and
+# save it, then show a notification with quick actions: Edit (Tensaku), Delete.
+# Clicking the notification body opens the image.
+#
+# Usage: screenshot-notify [smart|region|windows|fullscreen|scroll]
+# Icon-only buttons need a notification server that supports the
+# "action-icons" hint (nooxshell); others show the text labels instead.
+
+# Apps launched from an AppImage (e.g. T3 Code) leak their bundled libraries.
+unset LD_LIBRARY_PATH
+
+dir=${OMASNAP_SCREENSHOT_DIR:-${OMARCHY_SCREENSHOT_DIR:-$HOME/Pictures/Screenshots}}
+mkdir -p "$dir"
+
+newest() { find "$dir" -maxdepth 1 -type f -name '*.png' -printf '%T@ %p\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-; }
+
+# Omasnap posts its own "Screenshot saved" toast through omarchy-notification-send
+# and has no option to turn it off; a no-op stand-in earlier on PATH silences it.
+shim=$HOME/.local/share/screenshot-notify/shim
+
+before=$(newest)
+PATH="$shim:$PATH" omasnap "$@" --copy --save || exit 0
+file=$(newest)
+
+# Cancelled capture: nothing new was saved.
+[[ -n $file && $file != "$before" && -f $file ]] || exit 0
+
+action=$(notify-send \
+  --app-name=Screenshot \
+  --icon="$file" \
+  --hint=string:image-path:"$file" \
+  --hint=boolean:action-icons:true \
+  --action=default=Open \
+  --action=document-edit=Edit \
+  --action=edit-delete=Delete \
+  "Screenshot copied" "$(basename "$file")")
+
+case $action in
+default) xdg-open "$file" ;;
+document-edit) tensaku --output-filename "$file" "$file" ;;
+edit-delete) rm -f -- "$file" ;;
+esac
