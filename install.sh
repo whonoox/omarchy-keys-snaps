@@ -1,12 +1,12 @@
 #!/bin/bash
 # Install the app keybinds and the screenshot notification on an Omarchy machine.
 #
-#   curl -fsSL https://raw.githubusercontent.com/whonoox/omarchy-setup/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/whonoox/omarchy-keys-snaps/main/install.sh | bash
 #
 # or from a clone: ./install.sh   Safe to re-run; it updates in place.
 set -euo pipefail
 
-REPO_URL=https://github.com/whonoox/omarchy-setup
+REPO_URL=https://github.com/whonoox/omarchy-keys-snaps
 HYPR=$HOME/.config/hypr
 BINDINGS=$HYPR/bindings.lua
 REQUIRE_LINE='require("hypr.nuux-keys")'
@@ -16,8 +16,8 @@ src=$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || true)
 if [[ -z $src || ! -f $src/hypr/nuux-keys.lua ]]; then
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT
-  git clone --quiet --depth 1 "$REPO_URL" "$tmp/omarchy-setup"
-  src=$tmp/omarchy-setup
+  git clone --quiet --depth 1 "$REPO_URL" "$tmp/omarchy-keys-snaps"
+  src=$tmp/omarchy-keys-snaps
 fi
 
 echo "==> Packages for screenshots (omasnap, tensaku, libnotify, wl-clipboard)"
@@ -43,7 +43,7 @@ fi
 install -Dm644 "$src/hypr/nuux-keys.lua" "$HYPR/nuux-keys.lua"
 if ! grep -qxF "$REQUIRE_LINE" "$BINDINGS"; then
   cp "$BINDINGS" "$BINDINGS.bak.$(date +%s)"
-  printf '\n-- App shortcuts and screenshot keys (github.com/whonoox/omarchy-setup)\n%s\n' "$REQUIRE_LINE" >>"$BINDINGS"
+  printf '\n-- App shortcuts and screenshot keys (github.com/whonoox/omarchy-keys-snaps)\n%s\n' "$REQUIRE_LINE" >>"$BINDINGS"
 fi
 
 if command -v hyprctl >/dev/null && hyprctl version >/dev/null 2>&1; then

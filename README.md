@@ -1,11 +1,11 @@
-# omarchy-setup
+# omarchy-keys-snaps
 
 My Omarchy app keybinds and a better screenshot flow.
 
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/whonoox/omarchy-setup/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/whonoox/omarchy-keys-snaps/main/install.sh | bash
 ```
 
 Or clone and run `./install.sh`. Re-running updates in place; `./uninstall.sh` removes everything.

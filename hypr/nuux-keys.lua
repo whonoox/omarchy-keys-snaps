@@ -1,4 +1,4 @@
--- Personal app shortcuts and screenshot keys (from github.com/whonoox/omarchy-setup).
+-- Personal app shortcuts and screenshot keys (from github.com/whonoox/omarchy-keys-snaps).
 -- Loaded from ~/.config/hypr/bindings.lua with: require("hypr.nuux-keys")
 -- Keys whose app isn't installed do nothing when pressed.
 
