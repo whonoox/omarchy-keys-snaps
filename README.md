@@ -12,7 +12,7 @@ Or clone and run `./install.sh`. Re-running updates in place; `./uninstall.sh` r
 
 The installer:
 - installs `omasnap`, `tensaku`, `libnotify` and `wl-clipboard` if they're missing;
-- copies `hypr/nuux-keys.lua` to `~/.config/hypr/` and adds `require("hypr.nuux-keys")` to `bindings.lua` (backing it up first);
+- copies `hypr/noox-keys.lua` to `~/.config/hypr/` and adds `require("hypr.noox-keys")` to `bindings.lua` (backing it up first);
 - installs `screenshot-notify` to `~/.local/bin/`;
 - reloads Hyprland, checks for config errors, and lists apps the keybinds point at that aren't installed.
 
@@ -22,13 +22,15 @@ The installer:
 |---|---|---|---|---|
 | `Return` / `Alt+Return` | Default browser / private | | `L` | LibreOffice |
 | `B` | Zen Browser | | `D` | Figma |
-| `A` | Antigravity IDE | | `R` / `Alt+R` | OBS / Monologue |
-| `I` | Claude | | `K` | Kdenlive |
-| `C` | T3 Code | | `S` | LocalSend |
-| `T` / `Alt+T` | Telegram / btop | | `/` | Authenticator |
-| `G` | Gmail (web app) | | `J` | Jiji (web app) |
+| `C` | T3 Code | | `R` / `Alt+R` | OBS / Monologue |
+| `T` / `Alt+T` | Telegram / btop | | `K` | Kdenlive |
+| `G` | Gmail (web app) | | `S` | LocalSend |
+| `J` | Jiji (web app) | | `/` | Authenticator |
+| `Q` | Omacalc (also the Calculator key) | | `M` / `Alt+M` | Spotify / cliamp |
+| `O` | Obsidian | | `W` | Omawrite |
+| `Y` | YouTube (web app) | | `X` | X (web app) |
 
-Omarchy's defaults stay for `F` (files), `N` (editor), `Q` (calculator), `M` (Spotify), `O` (Obsidian), `W` (Omawrite), `Y` (YouTube) and `X`. The Grok, HEY, WhatsApp, Google Messages and Google Photos shortcuts are removed.
+The `Q`, `M`, `Alt+M`, `O`, `W`, `Y` and `X` keys are copies of Omarchy's own, so they keep working with Omarchy's preinstalled-app bindings turned off. Omarchy's `F` (files) and `N` (editor) stay as they are. `A` is left free, and the Grok, HEY, WhatsApp, Google Messages, Google Photos and X Post shortcuts are removed.
 
 ## Screenshots
 

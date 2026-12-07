@@ -9,11 +9,11 @@ set -euo pipefail
 REPO_URL=https://github.com/whonoox/omarchy-keys-snaps
 HYPR=$HOME/.config/hypr
 BINDINGS=$HYPR/bindings.lua
-REQUIRE_LINE='require("hypr.nuux-keys")'
+REQUIRE_LINE='require("hypr.noox-keys")'
 
 # Running through curl | bash: fetch the rest of the repo first.
 src=$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || true)
-if [[ -z $src || ! -f $src/hypr/nuux-keys.lua ]]; then
+if [[ -z $src || ! -f $src/hypr/noox-keys.lua ]]; then
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT
   git clone --quiet --depth 1 "$REPO_URL" "$tmp/omarchy-keys-snaps"
@@ -37,10 +37,18 @@ if [[ ! -f $BINDINGS ]]; then
   echo "No $BINDINGS found. Is this an Omarchy (Lua config) machine?" >&2
   exit 1
 fi
-if [[ -f $HYPR/nuux-keys.lua ]] && ! cmp -s "$src/hypr/nuux-keys.lua" "$HYPR/nuux-keys.lua"; then
-  cp "$HYPR/nuux-keys.lua" "$HYPR/nuux-keys.lua.bak.$(date +%s)"
+# Older installs used hypr/nuux-keys.lua: switch the require over and retire it.
+if grep -qxF 'require("hypr.nuux-keys")' "$BINDINGS"; then
+  cp "$BINDINGS" "$BINDINGS.bak.$(date +%s)"
+  sed -i 's/^require("hypr\.nuux-keys")$/require("hypr.noox-keys")/' "$BINDINGS"
 fi
-install -Dm644 "$src/hypr/nuux-keys.lua" "$HYPR/nuux-keys.lua"
+if [[ -f $HYPR/nuux-keys.lua ]]; then
+  mv "$HYPR/nuux-keys.lua" "$HYPR/nuux-keys.lua.bak.$(date +%s)"
+fi
+if [[ -f $HYPR/noox-keys.lua ]] && ! cmp -s "$src/hypr/noox-keys.lua" "$HYPR/noox-keys.lua"; then
+  cp "$HYPR/noox-keys.lua" "$HYPR/noox-keys.lua.bak.$(date +%s)"
+fi
+install -Dm644 "$src/hypr/noox-keys.lua" "$HYPR/noox-keys.lua"
 if ! grep -qxF "$REQUIRE_LINE" "$BINDINGS"; then
   cp "$BINDINGS" "$BINDINGS.bak.$(date +%s)"
   printf '\n-- App shortcuts and screenshot keys (github.com/whonoox/omarchy-keys-snaps)\n%s\n' "$REQUIRE_LINE" >>"$BINDINGS"
@@ -60,8 +68,9 @@ fi
 echo
 echo "Done. Apps the keybinds expect that aren't installed here:"
 missing=0
-for app in zen:"$HOME/.local/opt/zen-browser/zen" antigravity-ide claude-desktop t3code Telegram \
-  libreoffice figma-linux-next obs monologue kdenlive localsend authenticator; do
+for app in zen:"$HOME/.local/opt/zen-browser/zen" t3code Telegram \
+  libreoffice figma-linux-next obs monologue kdenlive localsend authenticator \
+  omacalc spotify cliamp obsidian omawrite; do
   name=${app%%:*}
   path=${app#*:}
   if [[ $path == /* ]]; then [[ -x $path ]] && continue; else command -v "$path" >/dev/null && continue; fi
