@@ -20,12 +20,16 @@ if [[ -z $src || ! -f $src/hypr/noox-keys.lua ]]; then
   src=$tmp/omarchy-keys-snaps
 fi
 
-echo "==> Packages for screenshots (omasnap, tensaku, libnotify, wl-clipboard)"
+echo "==> Packages (screenshots: omasnap, tensaku, libnotify, wl-clipboard; files: nautilus)"
+packages=(omasnap tensaku libnotify wl-clipboard nautilus)
 if command -v omarchy >/dev/null; then
-  omarchy pkg add omasnap tensaku libnotify wl-clipboard
+  omarchy pkg add "${packages[@]}"
 else
-  sudo pacman -S --needed --noconfirm omasnap tensaku libnotify wl-clipboard
+  sudo pacman -S --needed --noconfirm "${packages[@]}"
 fi
+
+echo "==> Nautilus as the default for opening folders"
+xdg-mime default org.gnome.Nautilus.desktop inode/directory
 
 echo "==> Screenshot script"
 install -Dm755 "$src/bin/screenshot-notify" "$HOME/.local/bin/screenshot-notify"

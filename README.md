@@ -11,7 +11,7 @@ curl -fsSL https://raw.githubusercontent.com/whonoox/omarchy-keys-snaps/main/ins
 Or clone and run `./install.sh`. Re-running updates in place; `./uninstall.sh` removes everything.
 
 The installer:
-- installs `omasnap`, `tensaku`, `libnotify` and `wl-clipboard` if they're missing;
+- installs `omasnap`, `tensaku`, `libnotify`, `wl-clipboard` and `nautilus` if they're missing, and makes Nautilus the default app for opening folders;
 - copies `hypr/noox-keys.lua` to `~/.config/hypr/` and adds `require("hypr.noox-keys")` to `bindings.lua` (backing it up first);
 - installs `screenshot-notify` to `~/.local/bin/`;
 - reloads Hyprland, checks for config errors, and lists apps the keybinds point at that aren't installed.
@@ -26,11 +26,12 @@ The installer:
 | `T` / `Alt+T` | Telegram / btop | | `K` | Kdenlive |
 | `G` | Gmail (web app) | | `S` | LocalSend |
 | `J` | Jiji (web app) | | `/` | Authenticator |
-| `Q` | Omacalc (also the Calculator key) | | `M` / `Alt+M` | Spotify / cliamp |
+| `F` / `Alt+F` | Nautilus / Nautilus in the terminal's folder | | `M` / `Alt+M` | Spotify / cliamp |
+| `Q` | Omacalc (also the Calculator key) | | | |
 | `O` | Obsidian | | `W` | Omawrite |
 | `Y` | YouTube (web app) | | `X` | X (web app) |
 
-The `Q`, `M`, `Alt+M`, `O`, `W`, `Y` and `X` keys are copies of Omarchy's own, so they keep working with Omarchy's preinstalled-app bindings turned off. Omarchy's `F` (files) and `N` (editor) stay as they are. `A` is left free, and the Grok, HEY, WhatsApp, Google Messages, Google Photos and X Post shortcuts are removed.
+The `Q`, `M`, `Alt+M`, `O`, `W`, `Y` and `X` keys are copies of Omarchy's own, so they keep working with Omarchy's preinstalled-app bindings turned off. `F` and `Alt+F` open Nautilus because Omarchy's file-manager launchers are hardcoded to Folio. Omarchy's `N` (editor) stays as it is. `A` is left free, and the Grok, HEY, WhatsApp, Google Messages, Google Photos and X Post shortcuts are removed.
 
 ## Screenshots
 

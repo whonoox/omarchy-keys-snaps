@@ -31,6 +31,10 @@ o.rebind("SUPER + SHIFT + K", "Kdenlive", { launch = "kdenlive" })
 o.rebind("SUPER + SHIFT + S", "LocalSend", { launch = "localsend" })          -- was: Google Maps
 o.rebind("SUPER + SHIFT + SLASH", "Authenticator", { launch = "authenticator" }) -- was: 1Password
 
+-- Files: Nautilus instead of Omarchy's Folio (omarchy-launch-files hardcodes folio).
+o.rebind("SUPER + SHIFT + F", "File manager", { launch = "nautilus --new-window" })
+o.rebind("SUPER + ALT + SHIFT + F", "File manager (cwd)", 'uwsm-app -- nautilus --new-window "$(omarchy-cmd-terminal-cwd)"')
+
 -- ─── Omarchy preinstalled-app keys worth keeping ─────────────────────────────
 -- Copied from $OMARCHY_PATH/default/hypr/bindings/applications.lua and
 -- regions/global.lua so they survive turning Omarchy's preinstalled-app
